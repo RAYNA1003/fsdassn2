@@ -1,0 +1,906 @@
+/* =========================================
+   1. BASIC RESET
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+
+/* =========================================
+   2. THEME COLORS
+   ========================================= */
+
+/* Light theme */
+.light {
+    --background: #f8f7ff;
+    --card: #ffffff;
+
+    --text: #222222;
+    --muted-text: #666666;
+
+    --primary: #6c63ff;
+    --primary-hover: #574ee8;
+
+    --border: #e5e3ef;
+
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Dark theme */
+.dark {
+    --background: #171717;
+    --card: #222222;
+
+    --text: #eeeeee;
+    --muted-text: #aaaaaa;
+
+    --primary: #8b83ff;
+    --primary-hover: #746bff;
+
+    --border: #363636;
+
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================
+   3. MAIN APP
+   ========================================= */
+
+.app {
+    min-height: 100vh;
+
+    background-color: var(--background);
+    color: var(--text);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+
+/* =========================================
+   4. NAVBAR
+   ========================================= */
+
+nav {
+    height: 70px;
+
+    padding: 0 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: var(--card);
+
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+}
+
+
+/* Logo */
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+
+    color: var(--primary);
+
+    text-decoration: none;
+}
+
+
+/* Navigation links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--text);
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+
+/* Theme button */
+
+.theme-button {
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--border);
+
+    background-color: var(--background);
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.theme-button:hover {
+    background-color: var(--primary);
+
+    transform: rotate(10deg);
+}
+
+
+/* =========================================
+   5. GENERAL SECTION
+   ========================================= */
+
+section {
+    padding: 80px 8%;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--text);
+}
+
+p {
+    color: var(--muted-text);
+
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   6. BUTTONS
+   ========================================= */
+
+.button {
+    display: inline-block;
+
+    padding: 12px 22px;
+
+    border-radius: 8px;
+
+    border: none;
+
+    background-color: var(--primary);
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.button:hover {
+    background-color: var(--primary-hover);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   7. HOME PAGE
+   ========================================= */
+
+.home-section {
+    min-height: calc(100vh - 70px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 60px 8%;
+}
+
+
+/* Profile picture */
+
+.profile-picture {
+    width: 160px;
+    height: 160px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 5px solid var(--primary);
+
+    margin-bottom: 25px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* Small introduction text */
+
+.home-small-text {
+    color: var(--primary);
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+
+/* Main heading */
+
+.home-section h1 {
+    font-size: 58px;
+
+    line-height: 1.1;
+
+    margin-bottom: 20px;
+}
+
+.home-section h1 span {
+    color: var(--primary);
+}
+
+
+/* Description */
+
+.home-description {
+    max-width: 600px;
+
+    margin: 0 auto 30px;
+
+    font-size: 18px;
+}
+
+
+/* Home buttons */
+
+.home-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+}
+
+
+/* =========================================
+   8. ABOUT PAGE
+   ========================================= */
+
+.about-section {
+    max-width: 1100px;
+
+    margin: auto;
+}
+
+.about-heading {
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+.about-heading p {
+    max-width: 600px;
+
+    margin: auto;
+}
+
+.about-container {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 40px;
+
+    align-items: center;
+}
+
+
+/* About card */
+
+.about-card {
+    background-color: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    padding: 30px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* Skills */
+
+.skills-container {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.skill {
+    padding: 8px 14px;
+
+    border-radius: 20px;
+
+    background-color: var(--background);
+
+    border: 1px solid var(--border);
+
+    color: var(--primary);
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   9. PROJECTS PAGE
+   ========================================= */
+
+.projects-section {
+    max-width: 1200px;
+
+    margin: auto;
+}
+
+.projects-heading {
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+.projects-heading p {
+    max-width: 600px;
+
+    margin: auto;
+}
+
+
+/* Project grid */
+
+.projects-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* Project card */
+
+.project-card {
+    overflow: hidden;
+
+    background-color: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Project image */
+
+.project-image {
+    width: 100%;
+
+    height: 190px;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* Project content */
+
+.project-content {
+    padding: 25px;
+}
+
+.project-content h2 {
+    margin-bottom: 10px;
+}
+
+.project-content p {
+    margin-bottom: 15px;
+}
+
+
+/* Technology */
+
+.tech-stack {
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    border-radius: 6px;
+
+    background-color: var(--background);
+
+    color: var(--primary);
+
+    border: 1px solid var(--border);
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+}
+
+
+/* Project buttons */
+
+.project-buttons {
+    display: flex;
+
+    gap: 10px;
+}
+
+
+/* Details shown after clicking */
+
+.project-details {
+    margin-top: 15px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* =========================================
+   10. PROJECT DETAILS PAGE
+   ========================================= */
+
+.project-details-page {
+    max-width: 1000px;
+
+    margin: auto;
+}
+
+.project-details-card {
+    background-color: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    padding: 35px;
+
+    box-shadow: var(--shadow);
+}
+
+.project-details-image {
+    width: 100%;
+
+    max-height: 400px;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   11. CONTACT PAGE
+   ========================================= */
+
+.contact-page {
+    max-width: 1100px;
+
+    margin: auto;
+}
+
+.contact-heading {
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+.contact-heading p {
+    max-width: 600px;
+
+    margin: auto;
+}
+
+
+/* Contact layout */
+
+.contact-container {
+    display: grid;
+
+    grid-template-columns: 0.8fr 1.2fr;
+
+    gap: 40px;
+
+    background-color: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 40px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* Contact information */
+
+.contact-info h2 {
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    margin-bottom: 20px;
+}
+
+.contact-item strong {
+    color: var(--text);
+}
+
+.contact-item p {
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   12. CONTACT FORM
+   ========================================= */
+
+.contact-form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.contact-form label {
+    color: var(--text);
+
+    font-weight: 600;
+
+    margin-top: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border-radius: 8px;
+
+    border: 1px solid var(--border);
+
+    background-color: var(--background);
+
+    color: var(--text);
+
+    font-size: 15px;
+
+    font-family: inherit;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.contact-form textarea {
+    min-height: 130px;
+
+    resize: vertical;
+}
+
+
+/* Input focus */
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(108, 99, 255, 0.12);
+}
+
+
+/* Error messages */
+
+.error {
+    color: #e74c3c;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   13. FOOTER
+   ========================================= */
+
+footer {
+    padding: 25px 8%;
+
+    text-align: center;
+
+    background-color: var(--card);
+
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    font-size: 14px;
+}
+
+
+/* =========================================
+   14. LOADING
+   ========================================= */
+
+.loading {
+    min-height: 70vh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: var(--primary);
+
+    font-size: 20px;
+}
+
+
+/* =========================================
+   15. 404 PAGE
+   ========================================= */
+
+.not-found {
+    min-height: 70vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.not-found h1 {
+    font-size: 80px;
+
+    color: var(--primary);
+
+    margin-bottom: 10px;
+}
+
+.not-found p {
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   16. TABLET
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 0 5%;
+    }
+
+    section {
+        padding: 60px 5%;
+    }
+
+
+    /* Home */
+
+    .home-section h1 {
+        font-size: 45px;
+    }
+
+
+    /* About */
+
+    .about-container {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Projects */
+
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* Contact */
+
+    .contact-container {
+        grid-template-columns: 1fr;
+
+        padding: 30px;
+    }
+}
+
+
+/* =========================================
+   17. MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    nav {
+        height: auto;
+
+        padding: 15px 20px;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 12px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+
+    section {
+        padding: 45px 20px;
+    }
+
+
+    /* Home */
+
+    .profile-picture {
+        width: 130px;
+        height: 130px;
+    }
+
+    .home-section h1 {
+        font-size: 38px;
+    }
+
+    .home-description {
+        font-size: 16px;
+    }
+
+    .home-buttons {
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+
+    /* Projects */
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Contact */
+
+    .contact-container {
+        padding: 22px;
+    }
+
+
+    /* 404 */
+
+    .not-found h1 {
+        font-size: 60px;
+    }
+}
+
+/* Submit button */
+
+.submit-button {
+    margin-top: 15px;
+
+    width: 100%;
+}
+
+
+/* Successful submission message */
+
+.success {
+    margin-top: 15px;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    background-color: #e8f8ee;
+
+    color: #218838;
+
+    text-align: center;
+
+    font-weight: 600;
+}
